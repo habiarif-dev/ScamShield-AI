@@ -47,11 +47,15 @@ section[data-testid="stSidebar"] {
   background: rgba(8,14,32,.72); backdrop-filter: blur(16px); border-right: 1px solid var(--line);
 }
 /* fixed width while open; collapsing and the mobile drawer keep working */
-section[data-testid="stSidebar"][aria-expanded="true"] { width: 300px !important; min-width: 300px !important; max-width: 300px !important; }
-[data-testid="stSidebarUserContent"] { padding: 1.4rem 1.25rem 1.5rem; }
-section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3 { font-size: 17px !important; }
-section[data-testid="stSidebar"] hr { margin: 1.1rem 0; }
-section[data-testid="stSidebar"] .chip { font-size: .8rem; padding: 5px 11px; }
+section[data-testid="stSidebar"][aria-expanded="true"] { width: 320px !important; min-width: 320px !important; max-width: 320px !important; }
+[data-testid="stSidebarHeader"] { height: 2.6rem !important; min-height: 0 !important; padding: .6rem 1rem 0 !important; }
+[data-testid="stSidebarUserContent"] { padding: .4rem 1.1rem 1.2rem !important; }
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .55rem; }
+section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3 { font-size: 16px !important; padding: 0 !important; margin: 0; }
+section[data-testid="stSidebar"] h2 { font-size: 19px !important; }
+section[data-testid="stSidebar"] hr { margin: .5rem 0; }
+section[data-testid="stSidebar"] .chips { gap: 6px; }
+section[data-testid="stSidebar"] .chip { font-size: .77rem; padding: 4px 10px; }
 
 /* inputs */
 [data-baseweb="textarea"] { background: rgba(255,255,255,.04) !important; border: 1px solid var(--line) !important; border-radius: 14px !important; }
@@ -122,7 +126,7 @@ section[data-testid="stSidebar"] .chip { font-size: .8rem; padding: 5px 11px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media (max-width: 768px) {
   .block-container { padding: 1.2rem 1rem 1.5rem; }
-  section[data-testid="stSidebar"][aria-expanded="true"] { width: min(300px, 85vw) !important; min-width: min(300px, 85vw) !important; max-width: min(300px, 85vw) !important; }
+  section[data-testid="stSidebar"][aria-expanded="true"] { width: min(320px, 85vw) !important; min-width: min(320px, 85vw) !important; max-width: min(320px, 85vw) !important; }
 }
 @media (max-width: 640px) {
   div[data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: .6rem !important; }
