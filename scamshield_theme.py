@@ -46,7 +46,12 @@ hr { border-color: var(--line) !important; }
 section[data-testid="stSidebar"] {
   background: rgba(8,14,32,.72); backdrop-filter: blur(16px); border-right: 1px solid var(--line);
 }
+/* fixed width while open; collapsing and the mobile drawer keep working */
+section[data-testid="stSidebar"][aria-expanded="true"] { width: 300px !important; min-width: 300px !important; max-width: 300px !important; }
+[data-testid="stSidebarUserContent"] { padding: 1.4rem 1.25rem 1.5rem; }
 section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3 { font-size: 17px !important; }
+section[data-testid="stSidebar"] hr { margin: 1.1rem 0; }
+section[data-testid="stSidebar"] .chip { font-size: .8rem; padding: 5px 11px; }
 
 /* inputs */
 [data-baseweb="textarea"] { background: rgba(255,255,255,.04) !important; border: 1px solid var(--line) !important; border-radius: 14px !important; }
@@ -115,7 +120,10 @@ section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3 { font-
 .footer em { font-family: 'Instrument Serif', serif; font-size: 1.15rem; color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-@media (max-width: 768px) { .block-container { padding: 1.2rem 1rem 1.5rem; } }
+@media (max-width: 768px) {
+  .block-container { padding: 1.2rem 1rem 1.5rem; }
+  section[data-testid="stSidebar"][aria-expanded="true"] { width: min(300px, 85vw) !important; min-width: min(300px, 85vw) !important; max-width: min(300px, 85vw) !important; }
+}
 @media (max-width: 640px) {
   div[data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: .6rem !important; }
   div[data-testid="column"], div[data-testid="stColumn"] { min-width: 100% !important; flex: 1 1 100% !important; }
