@@ -1,0 +1,55 @@
+{
+  "status": "ACTUAL TRAINING RUN",
+  "public_rows_after_exact_dedup": 22674,
+  "public_train_rows_before_supplement": 18139,
+  "supplementary_training_rows": 40,
+  "held_out_public_test_rows": 4535,
+  "class_counts_public": {
+    "legitimate": 15495,
+    "suspicious": 7179
+  },
+  "split": "stratified 80/20, random_state=42; split public data before adding supplementary rows",
+  "preprocessing": "whitespace normalization; empty rows removed; exact duplicate text removed before split; TF-IDF fitted only on training data",
+  "logistic_regression": {
+    "accuracy": 0.9730981256890849,
+    "precision_suspicious": 0.955617198335645,
+    "recall_suspicious": 0.9596100278551533,
+    "f1_suspicious": 0.9576094510076442,
+    "confusion_matrix_labels_order": [
+      "legitimate",
+      "suspicious"
+    ],
+    "confusion_matrix": [
+      [
+        3035,
+        64
+      ],
+      [
+        58,
+        1378
+      ]
+    ]
+  },
+  "linear_svm": {
+    "accuracy": 0.9832414553472988,
+    "precision_suspicious": 0.980225988700565,
+    "recall_suspicious": 0.9665738161559888,
+    "f1_suspicious": 0.9733520336605891,
+    "confusion_matrix_labels_order": [
+      "legitimate",
+      "suspicious"
+    ],
+    "confusion_matrix": [
+      [
+        3071,
+        28
+      ],
+      [
+        48,
+        1388
+      ]
+    ]
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n  legitimate       0.98      0.98      0.98      3099\n  suspicious       0.96      0.96      0.96      1436\n\n    accuracy                           0.97      4535\n   macro avg       0.97      0.97      0.97      4535\nweighted avg       0.97      0.97      0.97      4535\n",
+  "warning": "Random held-out test from combined public corpora; not a time-based or Pakistan-specific external validation. Model predictions do not prove fraud."
+}

@@ -1,0 +1,9 @@
+streamlit
+pandas
+pypdf
+python-docx
+numpy
+python-dotenv
+google-genai
+scikit-learn
+joblib

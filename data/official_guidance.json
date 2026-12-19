@@ -1,0 +1,689 @@
+{
+  "version": "1.0",
+  "generated": "2026-12-18",
+  "note": "confidence=official means taken from a government/regulator page; secondary means from media or third-party reports and should be re-verified against the original.",
+  "reporting_channels": [
+    {
+      "name": "National CERT incident portal",
+      "url": "https://pkcert.gov.pk/report-incident",
+      "confidence": "official"
+    },
+    {
+      "name": "PTA complaint line 0800-55055",
+      "url": "https://pta.gov.pk/ur/protect-yourself-from-scams-170920",
+      "confidence": "official"
+    },
+    {
+      "name": "NCCIA cybercrime helpline 1799",
+      "url": "https://nccia.gov.pk/index.html",
+      "confidence": "official"
+    },
+    {
+      "name": "NCCIA online complaint portal",
+      "url": "https://complaint.nccia.gov.pk/",
+      "confidence": "official"
+    },
+    {
+      "name": "NCCIA helpdesk email helpdesk@nccia.gov.pk",
+      "url": "https://nccia.gov.pk/index.html",
+      "confidence": "official"
+    },
+    {
+      "name": "Police 15 (immediate physical danger)",
+      "url": "https://nccia.gov.pk/index.html",
+      "confidence": "official"
+    }
+  ],
+  "categories": [
+    {
+      "id": "fake_job_freelancing",
+      "name": "Fake job and freelancing scams",
+      "description": "Unsolicited job or freelancing offers on WhatsApp/Telegram, used for fraud, data theft or social-engineering (honey-trap) schemes.",
+      "warning_signs": [
+        {
+          "text": "Unsolicited job offers on WhatsApp or Telegram",
+          "source_id": "cert_36",
+          "source_url": "https://pkcert.gov.pk/advisory/25/36.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Fake listings used to steal money and data; scammers pose as companies or run 'surveys' to collect photos and location (PTA warning Oct 2025, as reported)",
+          "source_id": "sec_fraudguard",
+          "source_url": "https://fraudguard.live/articles/fake-online-earning-task-scam-pakistan/",
+          "confidence": "secondary"
+        },
+        {
+          "text": "Fee demanded before you can start earning",
+          "source_id": "sec_fraudguard",
+          "source_url": "https://fraudguard.live/articles/fake-online-earning-task-scam-pakistan/",
+          "confidence": "secondary"
+        },
+        {
+          "text": "Small payments at first, then requests for larger deposits to 'unlock' earnings",
+          "source_id": "nccia_task-scam",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=task-scam",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        },
+        {
+          "text": "Foreign job offers with visa 'processing fees' via social media or messaging apps",
+          "source_id": "nccia_fake-jobs",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=fake-jobs",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        }
+      ],
+      "safety_actions": [
+        {
+          "text": "Be cautious of unsolicited job offers on WhatsApp or Telegram.",
+          "source_id": "cert_36",
+          "source_url": "https://pkcert.gov.pk/advisory/25/36.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Never pay to start earning; verify the employer independently.",
+          "source_id": "sec_fraudguard",
+          "source_url": "https://fraudguard.live/articles/fake-online-earning-task-scam-pakistan/",
+          "confidence": "secondary"
+        },
+        {
+          "text": "Report to National CERT or NCCIA.",
+          "source_id": "cert_report",
+          "source_url": "https://pkcert.gov.pk/report-incident",
+          "confidence": "official"
+        },
+        {
+          "text": "Report via NCCIA helpline 1799 or the online complaint portal complaint.nccia.gov.pk.",
+          "source_id": "nccia_home",
+          "source_url": "https://nccia.gov.pk/index.html",
+          "confidence": "official"
+        },
+        {
+          "text": "Any job that requires a deposit to earn is a red flag; stop paying and report it.",
+          "source_id": "nccia_task-scam",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=task-scam",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        },
+        {
+          "text": "Verify recruiters only through official licensing channels before paying anything.",
+          "source_id": "nccia_fake-jobs",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=fake-jobs",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        }
+      ]
+    },
+    {
+      "id": "scholarship_admission",
+      "name": "Scholarship, admission and degree-attestation scams",
+      "description": "Fraudulent websites, callers and consultants falsely claiming affiliation with HEC or universities and demanding money.",
+      "warning_signs": [
+        {
+          "text": "Callers claiming to be HEC who offer attestation/verification help and demand money",
+          "source_id": "hec_scam",
+          "source_url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Scam.aspx",
+          "confidence": "official"
+        },
+        {
+          "text": "Fraudulent websites falsely claiming HEC affiliation",
+          "source_id": "hec_scam",
+          "source_url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Scam.aspx",
+          "confidence": "official"
+        },
+        {
+          "text": "Fraudulent student consultancy and visa-processing practices",
+          "source_id": "hec_alert",
+          "source_url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Alerts.aspx",
+          "confidence": "official"
+        }
+      ],
+      "safety_actions": [
+        {
+          "text": "HEC does not contact individuals directly for attestation/verification or ask for payments or personal information by phone; hang up on such calls.",
+          "source_id": "hec_scam",
+          "source_url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Scam.aspx",
+          "confidence": "official"
+        },
+        {
+          "text": "Apply only through official HEC portals and pay only via the official channel generated by the portal.",
+          "source_id": "hec_scam",
+          "source_url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Scam.aspx",
+          "confidence": "official"
+        },
+        {
+          "text": "Check HEC alerts before using student consultants or visa agents.",
+          "source_id": "hec_alert",
+          "source_url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Alerts.aspx",
+          "confidence": "official"
+        },
+        {
+          "text": "Report via NCCIA helpline 1799 or the online complaint portal complaint.nccia.gov.pk.",
+          "source_id": "nccia_home",
+          "source_url": "https://nccia.gov.pk/index.html",
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "investment_fraud",
+      "name": "Fraudulent investment and trading offers",
+      "description": "Unlicensed trading platforms, apps and WhatsApp groups promising high returns, often impersonating licensed brokers.",
+      "warning_signs": [
+        {
+          "text": "Exaggerated promises of high returns",
+          "source_id": "secp_jan26",
+          "source_url": "https://www.secp.gov.pk/wp-content/uploads/2026/01/Press-Release-SECP-Warns-General-Public-to-Beware-of-Unauthorized-Investment-Platforms.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Promotion through WhatsApp groups, Facebook, Instagram",
+          "source_id": "secp_nov24",
+          "source_url": "https://secp.gov.pk/wp-content/uploads/2024/11/SECP-Alerts-Public-to-Fraudulent-Platforms.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Misuse of names of licensed brokers, institutions or professionals",
+          "source_id": "secp_jan26",
+          "source_url": "https://www.secp.gov.pk/wp-content/uploads/2026/01/Press-Release-SECP-Warns-General-Public-to-Beware-of-Unauthorized-Investment-Platforms.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "High or guaranteed returns; offers from unknown sources or social media",
+          "source_id": "nccia_inv",
+          "source_url": "https://propakistani.pk/2026/11/01/nccia-warns-online-investment-scams-quick-profits/",
+          "confidence": "secondary"
+        }
+      ],
+      "safety_actions": [
+        {
+          "text": "Deal only with SECP-licensed brokers, via the official channels on their websites.",
+          "source_id": "secp_jan26",
+          "source_url": "https://www.secp.gov.pk/wp-content/uploads/2026/01/Press-Release-SECP-Warns-General-Public-to-Beware-of-Unauthorized-Investment-Platforms.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Verify legitimacy of any platform before sending money or personal information.",
+          "source_id": "secp_dec25",
+          "source_url": "https://www.secp.gov.pk/wp-content/uploads/2025/12/Press-Release-SECP-Warns-Public-against-Fraudulent-Trading-Platforms-Impersonating-Licensed-Brokers.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Do not deposit funds with unlicensed entities.",
+          "source_id": "secp_dec25",
+          "source_url": "https://www.secp.gov.pk/wp-content/uploads/2025/12/Press-Release-SECP-Warns-Public-against-Fraudulent-Trading-Platforms-Impersonating-Licensed-Brokers.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Report suspicious schemes to NCCIA.",
+          "source_id": "nccia_inv",
+          "source_url": "https://propakistani.pk/2026/11/01/nccia-warns-online-investment-scams-quick-profits/",
+          "confidence": "secondary"
+        },
+        {
+          "text": "Report via NCCIA helpline 1799 or the online complaint portal complaint.nccia.gov.pk.",
+          "source_id": "nccia_home",
+          "source_url": "https://nccia.gov.pk/index.html",
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "otp_phishing",
+      "name": "OTP phishing and WhatsApp account takeover",
+      "description": "Attackers pose as a trusted contact, support or bank and ask for a verification code.",
+      "warning_signs": [
+        {
+          "text": "Someone asks for the 6-digit code 'sent by mistake' or for 'account verification'",
+          "source_id": "cert_01",
+          "source_url": "https://pkcert.gov.pk/advisory/26/1.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Urgent requests for codes or money",
+          "source_id": "cert_01",
+          "source_url": "https://pkcert.gov.pk/advisory/26/1.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Unsolicited calls/emails/messages asking for codes or OTPs",
+          "source_id": "cert_39",
+          "source_url": "https://pkcert.gov.pk/advisory/25/39.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Requests for bank details or OTPs via social media chats",
+          "source_id": "cert_31",
+          "source_url": "https://pkcert.gov.pk/advisory/25/31.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Fraudsters pose as bank staff, telecom agents or officials and ask for 'just the code'",
+          "source_id": "nccia_otp-never",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=otp-never",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        },
+        {
+          "text": "A hacked contact asks you to forward a 6-digit WhatsApp code; it registers your WhatsApp on their phone",
+          "source_id": "nccia_whatsapp-code",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=whatsapp-code",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        },
+        {
+          "text": "A caller asks you to install a screen-sharing or remote-access app",
+          "source_id": "nccia_remote-access",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=remote-access",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        }
+      ],
+      "safety_actions": [
+        {
+          "text": "Never share SMS verification codes or the two-step PIN with anyone.",
+          "source_id": "cert_01",
+          "source_url": "https://pkcert.gov.pk/advisory/26/1.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Enable two-step verification with a recovery email; check Linked Devices regularly.",
+          "source_id": "cert_01",
+          "source_url": "https://pkcert.gov.pk/advisory/26/1.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Verify unusual requests through another channel; do not click links in unsolicited messages.",
+          "source_id": "cert_01",
+          "source_url": "https://pkcert.gov.pk/advisory/26/1.pdf",
+          "confidence": "official"
+        },
+        {
+          "text": "Report incidents to National CERT.",
+          "source_id": "cert_report",
+          "source_url": "https://pkcert.gov.pk/report-incident",
+          "confidence": "official"
+        },
+        {
+          "text": "Report via NCCIA helpline 1799 or the online complaint portal complaint.nccia.gov.pk.",
+          "source_id": "nccia_home",
+          "source_url": "https://nccia.gov.pk/index.html",
+          "confidence": "official"
+        },
+        {
+          "text": "If anyone asks for an OTP or PIN, end the call and contact your bank on the number printed on your card.",
+          "source_id": "nccia_otp-never",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=otp-never",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        },
+        {
+          "text": "Never forward WhatsApp registration codes; enable two-step verification.",
+          "source_id": "nccia_whatsapp-code",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=whatsapp-code",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        },
+        {
+          "text": "Uninstall any app a stranger asked you to install and change passwords from another device.",
+          "source_id": "nccia_remote-access",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=remote-access",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        },
+        {
+          "text": "Enable two-step verification for email, social media and banking apps.",
+          "source_id": "nccia_two-step",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=two-step",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        }
+      ]
+    },
+    {
+      "id": "fake_prize",
+      "name": "Fake prizes and cash rewards",
+      "description": "Messages claiming you won a prize or a government/PM cash reward.",
+      "warning_signs": [
+        {
+          "text": "Message falsely claims the PM is giving a Rs13,000 reward",
+          "source_id": "nccia_reward",
+          "source_url": "https://pakobserver.net/rs13000-cash-reward-fraud-nccia-issues-alert-for-pakistan/",
+          "confidence": "secondary"
+        },
+        {
+          "text": "Prize requires you to buy scratch cards and read out the numbers",
+          "source_id": "pta_prize",
+          "source_url": "https://pta.gov.pk/en/media-center/single-media/pta-cautions-mobile-phone-users-of-fraudulent-callssmss",
+          "confidence": "official"
+        },
+        {
+          "text": "SMS or calls saying you won a prize or qualify for financial aid but must first pay a fee or share details",
+          "source_id": "nccia_fake-aid",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=fake-aid",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        }
+      ],
+      "safety_actions": [
+        {
+          "text": "Do not open suspicious links or share confidential information.",
+          "source_id": "nccia_reward",
+          "source_url": "https://pakobserver.net/rs13000-cash-reward-fraud-nccia-issues-alert-for-pakistan/",
+          "confidence": "secondary"
+        },
+        {
+          "text": "Contact your mobile operator to verify prize claims.",
+          "source_id": "pta_prize",
+          "source_url": "https://pta.gov.pk/en/media-center/single-media/pta-cautions-mobile-phone-users-of-fraudulent-callssmss",
+          "confidence": "official"
+        },
+        {
+          "text": "Ignore and report suspicious SMS.",
+          "source_id": "pta_protect",
+          "source_url": "https://www.pta.gov.pk/category/protect-yourself-from-scams-426281729-2023-05-30",
+          "confidence": "official"
+        },
+        {
+          "text": "Report via NCCIA helpline 1799 or the online complaint portal complaint.nccia.gov.pk.",
+          "source_id": "nccia_home",
+          "source_url": "https://nccia.gov.pk/index.html",
+          "confidence": "official"
+        },
+        {
+          "text": "Verify any scheme only through its official website or helpline; never pay a 'processing fee' to receive aid.",
+          "source_id": "nccia_fake-aid",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=fake-aid",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        }
+      ]
+    },
+    {
+      "id": "account_verification_impersonation",
+      "name": "Account verification and authority impersonation",
+      "description": "Calls/SMS pretending to be PTA, banks, couriers or officials asking you to update or verify details.",
+      "warning_signs": [
+        {
+          "text": "Calls/SMS asking to update or verify details such as mother's name, balance or CNIC",
+          "source_id": "pta_2021",
+          "source_url": "https://www.pta.gov.pk/category/pta-cautions-public-of-fraud-calls-sms-845777240-2023-06-01",
+          "confidence": "official"
+        },
+        {
+          "text": "Requests for ATM/PIN, account details or ID copies",
+          "source_id": "pta_protect",
+          "source_url": "https://www.pta.gov.pk/category/protect-yourself-from-scams-426281729-2023-05-30",
+          "confidence": "official"
+        }
+      ],
+      "safety_actions": [
+        {
+          "text": "Do not share personal information with unknown callers or senders; ignore calls claiming to be from PTA or others asking to verify details.",
+          "source_id": "pta_2021",
+          "source_url": "https://www.pta.gov.pk/category/pta-cautions-public-of-fraud-calls-sms-845777240-2023-06-01",
+          "confidence": "official"
+        },
+        {
+          "text": "Do not click links or attachments in suspicious SMS; ignore and report.",
+          "source_id": "pta_protect",
+          "source_url": "https://www.pta.gov.pk/category/protect-yourself-from-scams-426281729-2023-05-30",
+          "confidence": "official"
+        },
+        {
+          "text": "If your provider does not respond, complain to PTA on 0800-55055 or complaint.pta.gov.pk.",
+          "source_id": "pta_ur",
+          "source_url": "https://pta.gov.pk/ur/protect-yourself-from-scams-170920",
+          "confidence": "official"
+        },
+        {
+          "text": "Report via NCCIA helpline 1799 or the online complaint portal complaint.nccia.gov.pk.",
+          "source_id": "nccia_home",
+          "source_url": "https://nccia.gov.pk/index.html",
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "fake_online_store",
+      "name": "Fake online stores",
+      "description": "Fake shops on social media that take advance payment.",
+      "warning_signs": [
+        {
+          "text": "Prices far below market, advance payment only, brand-new pages, comments switched off",
+          "source_id": "nccia_fake-shops",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=fake-shops",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        }
+      ],
+      "safety_actions": [
+        {
+          "text": "Prefer cash-on-delivery or trusted marketplaces with buyer protection; check page history before paying.",
+          "source_id": "nccia_fake-shops",
+          "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=fake-shops",
+          "confidence": "secondary",
+          "note": "NCCIA page labelled 'Educational guide - pending approval'"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "secp_jan26": {
+      "title": "SECP warns public to beware of unauthorized investment platforms",
+      "issuer": "SECP",
+      "url": "https://www.secp.gov.pk/wp-content/uploads/2026/01/Press-Release-SECP-Warns-General-Public-to-Beware-of-Unauthorized-Investment-Platforms.pdf",
+      "date": "2026-01-13"
+    },
+    "secp_dec25": {
+      "title": "SECP warns public against fraudulent trading platforms impersonating licensed brokers",
+      "issuer": "SECP",
+      "url": "https://www.secp.gov.pk/wp-content/uploads/2025/12/Press-Release-SECP-Warns-Public-against-Fraudulent-Trading-Platforms-Impersonating-Licensed-Brokers.pdf",
+      "date": "2025-12-09"
+    },
+    "secp_nov24": {
+      "title": "SECP alerts public to surge in fraudulent platforms on social media",
+      "issuer": "SECP",
+      "url": "https://secp.gov.pk/wp-content/uploads/2024/11/SECP-Alerts-Public-to-Fraudulent-Platforms.pdf",
+      "date": "2024-11-01"
+    },
+    "cert_36": {
+      "title": "NCA-36.072225 Freelancing-based honey trap / job scam",
+      "issuer": "Pakistan National CERT",
+      "url": "https://pkcert.gov.pk/advisory/25/36.pdf",
+      "date": "2025-07"
+    },
+    "cert_01": {
+      "title": "NCA-01.011226 WhatsApp account hijacking",
+      "issuer": "Pakistan National CERT",
+      "url": "https://pkcert.gov.pk/advisory/26/1.pdf",
+      "date": "2026-12"
+    },
+    "cert_31": {
+      "title": "NCA-31.060325 Safe usage of social media",
+      "issuer": "Pakistan National CERT",
+      "url": "https://pkcert.gov.pk/advisory/25/31.pdf",
+      "date": "2025-03"
+    },
+    "cert_39": {
+      "title": "NCA-39.081225 Heightened cyber vigilance",
+      "issuer": "Pakistan National CERT",
+      "url": "https://pkcert.gov.pk/advisory/25/39.pdf",
+      "date": "2025-12"
+    },
+    "cert_report": {
+      "title": "National CERT incident reporting portal",
+      "issuer": "Pakistan National CERT",
+      "url": "https://pkcert.gov.pk/report-incident",
+      "date": ""
+    },
+    "pta_protect": {
+      "title": "Protect yourself from scams",
+      "issuer": "PTA",
+      "url": "https://www.pta.gov.pk/category/protect-yourself-from-scams-426281729-2023-05-30",
+      "date": ""
+    },
+    "pta_2021": {
+      "title": "PTA cautions public of fraud calls & SMS",
+      "issuer": "PTA",
+      "url": "https://www.pta.gov.pk/category/pta-cautions-public-of-fraud-calls-sms-845777240-2023-06-01",
+      "date": "2021-04-18"
+    },
+    "pta_prize": {
+      "title": "PTA cautions mobile phone users of fraudulent calls/SMSs (cash-prize scratch card scam)",
+      "issuer": "PTA",
+      "url": "https://pta.gov.pk/en/media-center/single-media/pta-cautions-mobile-phone-users-of-fraudulent-callssmss",
+      "date": ""
+    },
+    "pta_ur": {
+      "title": "PTA: protect yourself from scams (Urdu; complaint line 0800-55055)",
+      "issuer": "PTA",
+      "url": "https://pta.gov.pk/ur/protect-yourself-from-scams-170920",
+      "date": ""
+    },
+    "hec_scam": {
+      "title": "HEC public alert: fraudulent websites, calls and online scams",
+      "issuer": "HEC",
+      "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Scam.aspx",
+      "date": "2026-12-14"
+    },
+    "hec_alert": {
+      "title": "HEC parent & students alert: fraudulent student consultancy and visa processing",
+      "issuer": "HEC",
+      "url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Alerts.aspx",
+      "date": "2026-12-13"
+    },
+    "nccia_inv": {
+      "title": "NCCIA warns against online investment schemes (reported by ProPakistani)",
+      "issuer": "NCCIA (via media)",
+      "url": "https://propakistani.pk/2026/11/01/nccia-warns-online-investment-scams-quick-profits/",
+      "date": "2026-11-01"
+    },
+    "nccia_reward": {
+      "title": "NCCIA alert on Rs13,000 cash reward fraud (reported by Pakistan Observer)",
+      "issuer": "NCCIA (via media)",
+      "url": "https://pakobserver.net/rs13000-cash-reward-fraud-nccia-issues-alert-for-pakistan/",
+      "date": "2026-11-09"
+    },
+    "nccia_app": {
+      "title": "NCCIA launches Cyber Information App (reported by PPF)",
+      "issuer": "NCCIA (via media)",
+      "url": "https://pakistanpressfoundation.org/nccia-launches-cyber-information-app-to-facilitate-cybercrime-reporting/",
+      "date": "2026-11-20"
+    },
+    "nccia_shop": {
+      "title": "NCCIA online shopping advisory (reported by Express Tribune)",
+      "issuer": "NCCIA (via media)",
+      "url": "https://tribune.com.pk/story/2639868/warning-against-online-shopping",
+      "date": "2026-11-12"
+    },
+    "sec_fraudguard": {
+      "title": "Fake online earning task scam in Pakistan (FraudGuard; mentions NCCIA 1799, PTA 9915)",
+      "issuer": "Third-party",
+      "url": "https://fraudguard.live/articles/fake-online-earning-task-scam-pakistan/",
+      "date": "2026-11-15"
+    },
+    "nccia_home": {
+      "title": "NCCIA official website - reporting and emergency centre",
+      "issuer": "NCCIA",
+      "url": "https://nccia.gov.pk/index.html",
+      "date": "2026-12-18 (accessed)"
+    },
+    "nccia_portal": {
+      "title": "NCCIA online complaint portal",
+      "issuer": "NCCIA",
+      "url": "https://complaint.nccia.gov.pk/",
+      "date": ""
+    },
+    "nccia_otp-never": {
+      "title": "NCCIA advisory: Never share a one-time password (OTP) with anyone",
+      "issuer": "NCCIA",
+      "url": "https://nccia.gov.pk/article.html?c=advisories&id=otp-never",
+      "date": "2026-10-01",
+      "note": "Labelled 'Educational guide - pending approval' on nccia.gov.pk (checked 2026-12-18); not yet NCCIA-approved."
+    },
+    "nccia_whatsapp-code": {
+      "title": "NCCIA advisory: WhatsApp takeover: the 'I sent you a code by mistake' trick",
+      "issuer": "NCCIA",
+      "url": "https://nccia.gov.pk/article.html?c=advisories&id=whatsapp-code",
+      "date": "2026-09-18",
+      "note": "Labelled 'Educational guide - pending approval' on nccia.gov.pk (checked 2026-12-18); not yet NCCIA-approved."
+    },
+    "nccia_fake-aid": {
+      "title": "NCCIA advisory: Fake government aid and prize messages",
+      "issuer": "NCCIA",
+      "url": "https://nccia.gov.pk/article.html?c=advisories&id=fake-aid",
+      "date": "2026-09-10",
+      "note": "Labelled 'Educational guide - pending approval' on nccia.gov.pk (checked 2026-12-18); not yet NCCIA-approved."
+    },
+    "nccia_task-scam": {
+      "title": "NCCIA advisory: 'Like videos, earn money' task scams",
+      "issuer": "NCCIA",
+      "url": "https://nccia.gov.pk/article.html?c=advisories&id=task-scam",
+      "date": "2026-08-15",
+      "note": "Labelled 'Educational guide - pending approval' on nccia.gov.pk (checked 2026-12-18); not yet NCCIA-approved."
+    },
+    "nccia_fake-jobs": {
+      "title": "NCCIA advisory: Fake overseas job offers",
+      "issuer": "NCCIA",
+      "url": "https://nccia.gov.pk/article.html?c=advisories&id=fake-jobs",
+      "date": "2026-06-20",
+      "note": "Labelled 'Educational guide - pending approval' on nccia.gov.pk (checked 2026-12-18); not yet NCCIA-approved."
+    },
+    "nccia_remote-access": {
+      "title": "NCCIA advisory: Never install an app because a caller asked you to",
+      "issuer": "NCCIA",
+      "url": "https://nccia.gov.pk/article.html?c=advisories&id=remote-access",
+      "date": "2026-07-30",
+      "note": "Labelled 'Educational guide - pending approval' on nccia.gov.pk (checked 2026-12-18); not yet NCCIA-approved."
+    },
+    "nccia_fake-shops": {
+      "title": "NCCIA advisory: Spotting fake online stores on social media",
+      "issuer": "NCCIA",
+      "url": "https://nccia.gov.pk/article.html?c=advisories&id=fake-shops",
+      "date": "2026-08-28",
+      "note": "Labelled 'Educational guide - pending approval' on nccia.gov.pk (checked 2026-12-18); not yet NCCIA-approved."
+    },
+    "nccia_two-step": {
+      "title": "NCCIA advisory: Enable two-step verification for every important account",
+      "issuer": "NCCIA",
+      "url": "https://nccia.gov.pk/article.html?c=advisories&id=two-step",
+      "date": "2026-07-12",
+      "note": "Labelled 'Educational guide - pending approval' on nccia.gov.pk (checked 2026-12-18); not yet NCCIA-approved."
+    },
+    "nccia_evidence": {
+      "title": "NCCIA advisory: How to preserve digital evidence properly",
+      "issuer": "NCCIA",
+      "url": "https://nccia.gov.pk/article.html?c=advisories&id=evidence",
+      "date": "2026-06-05",
+      "note": "Labelled 'Educational guide - pending approval' on nccia.gov.pk (checked 2026-12-18); not yet NCCIA-approved."
+    }
+  },
+  "general_victim_actions": [
+    {
+      "text": "If you are a victim: stop contact with the scammer, protect your accounts, and call your bank if money is involved.",
+      "source_id": "nccia_home",
+      "source_url": "https://nccia.gov.pk/index.html",
+      "confidence": "official"
+    },
+    {
+      "text": "Preserve evidence: screenshots showing usernames, dates and times, links and receipts.",
+      "source_id": "nccia_home",
+      "source_url": "https://nccia.gov.pk/index.html",
+      "confidence": "official"
+    },
+    {
+      "text": "Report via NCCIA helpline 1799 or the online complaint portal complaint.nccia.gov.pk.",
+      "source_id": "nccia_home",
+      "source_url": "https://nccia.gov.pk/index.html",
+      "confidence": "official"
+    },
+    {
+      "text": "Preserve evidence before blocking or deleting: full screenshots showing username, date and time; copy profile links; keep receipts.",
+      "source_id": "nccia_evidence",
+      "source_url": "https://nccia.gov.pk/article.html?c=advisories&id=evidence",
+      "confidence": "secondary",
+      "note": "NCCIA page labelled 'Educational guide - pending approval'"
+    }
+  ]
+}
