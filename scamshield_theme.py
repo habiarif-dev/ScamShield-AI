@@ -49,13 +49,19 @@ section[data-testid="stSidebar"] {
 /* fixed width while open; collapsing and the mobile drawer keep working */
 section[data-testid="stSidebar"][aria-expanded="true"] { width: 320px !important; min-width: 320px !important; max-width: 320px !important; }
 [data-testid="stSidebarHeader"] { height: 2.6rem !important; min-height: 0 !important; padding: .6rem 1rem 0 !important; }
-[data-testid="stSidebarUserContent"] { padding: .4rem 1.1rem 1.2rem !important; }
-section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .55rem; }
-section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3 { font-size: 16px !important; padding: 0 !important; margin: 0; }
-section[data-testid="stSidebar"] h2 { font-size: 19px !important; }
-section[data-testid="stSidebar"] hr { margin: .5rem 0; }
-section[data-testid="stSidebar"] .chips { gap: 6px; }
-section[data-testid="stSidebar"] .chip { font-size: .77rem; padding: 4px 10px; }
+[data-testid="stSidebarUserContent"] { padding: .4rem 1.1rem 3rem !important; }
+/* scrolling: slim cyan scrollbar, extra bottom room so the last item is never cut off */
+[data-testid="stSidebarContent"] { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(34,211,238,.4) transparent; }
+[data-testid="stSidebarContent"]::-webkit-scrollbar { width: 6px; }
+[data-testid="stSidebarContent"]::-webkit-scrollbar-thumb { background: rgba(34,211,238,.4); border-radius: 6px; }
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .6rem; }
+section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3 { font-size: 16px !important; line-height: 1.35; padding: .2rem 0 .6rem !important; margin: 0 !important; }
+section[data-testid="stSidebar"] h2 { font-size: 19px !important; padding-bottom: .3rem !important; }
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { font-size: .88rem; line-height: 1.5; padding-bottom: .3rem; }
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { padding-top: .2rem; }
+section[data-testid="stSidebar"] hr { margin: 1rem 0; }
+section[data-testid="stSidebar"] .chips { gap: 7px; padding-bottom: .3rem; }
+section[data-testid="stSidebar"] .chip { font-size: .8rem; padding: 5px 11px; }
 
 /* inputs */
 [data-baseweb="textarea"] { background: rgba(255,255,255,.04) !important; border: 1px solid var(--line) !important; border-radius: 14px !important; }
