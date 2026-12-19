@@ -1,5 +1,4 @@
-
-# Environment and secrets
+# API keys and environment files
 .env
 .env.*
 !.env.example
@@ -14,19 +13,17 @@ venv/
 .venv/
 env/
 
-# Jupyter
-.ipynb_checkpoints/
-
-# IDE and operating system
+# IDE files
 .vscode/
 .idea/
+
+# Operating system
 .DS_Store
 Thumbs.db
 
-# Logs and temporary files
+# Temporary files
 *.log
 *.tmp
 
-# Generated files
-*.pdf
-*.docx
+# Jupyter
+.ipynb_checkpoints/

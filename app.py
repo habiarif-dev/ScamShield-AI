@@ -38,8 +38,6 @@ st.markdown("""
     --accent: #38bdf8;
 }
 
-/* Main page */
-
 .stApp {
     background: var(--bg);
     color: var(--text);
@@ -50,8 +48,6 @@ st.markdown("""
     max-width: 1250px;
     padding: 1.8rem 2rem 2rem;
 }
-
-/* Typography */
 
 h1, h2, h3 {
     color: #f1f5f9 !important;
@@ -74,8 +70,6 @@ p, label, li {
     color: var(--muted);
 }
 
-/* Sidebar */
-
 section[data-testid="stSidebar"] {
     background: #101b2d;
     border-right: 1px solid var(--border);
@@ -85,8 +79,6 @@ section[data-testid="stSidebar"] h2,
 section[data-testid="stSidebar"] h3 {
     font-size: 17px !important;
 }
-
-/* Brand */
 
 .brand {
     font-family: 'Manrope', sans-serif;
@@ -118,8 +110,6 @@ section[data-testid="stSidebar"] h3 {
     margin-bottom: 25px;
 }
 
-/* Dashboard-style information cards */
-
 .dashboard-card {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -148,8 +138,6 @@ section[data-testid="stSidebar"] h3 {
     margin-bottom: 9px;
 }
 
-/* Analysis items */
-
 .analysis-item,
 .advice-item {
     background: var(--panel);
@@ -161,8 +149,6 @@ section[data-testid="stSidebar"] h3 {
     font-size: 13px;
     font-family: 'Manrope', sans-serif;
 }
-
-/* Message input */
 
 .stTextArea textarea {
     background: #111d30 !important;
@@ -184,8 +170,6 @@ section[data-testid="stSidebar"] h3 {
     color: #718096 !important;
 }
 
-/* File uploader */
-
 [data-testid="stFileUploader"] {
     background: #111d30;
     border: 1px dashed #40546d;
@@ -196,8 +180,6 @@ section[data-testid="stSidebar"] h3 {
 [data-testid="stFileUploader"] section {
     padding: 8px;
 }
-
-/* Buttons */
 
 .stButton button {
     background: #1685b5;
@@ -217,8 +199,6 @@ section[data-testid="stSidebar"] h3 {
     border-color: #11749f;
 }
 
-/* Metrics */
-
 [data-testid="stMetric"] {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -236,8 +216,6 @@ section[data-testid="stSidebar"] h3 {
     font-family: 'Manrope', sans-serif !important;
 }
 
-/* Risk progress indicator */
-
 [data-testid="stProgressBar"] {
     background: #263c55;
     border-radius: 20px;
@@ -249,21 +227,15 @@ section[data-testid="stSidebar"] h3 {
     border-radius: 20px;
 }
 
-/* Expanders */
-
 [data-testid="stExpander"] {
     background: #111d30;
     border: 1px solid var(--border);
     border-radius: 10px;
 }
 
-/* Dividers */
-
 hr {
     border-color: #26364b !important;
 }
-
-/* Footer */
 
 .footer {
     text-align: center;
@@ -348,8 +320,6 @@ hr {
         max-width: 100%;
     }
 
-    /* Stack Streamlit columns vertically */
-
     div[data-testid="stHorizontalBlock"] {
         flex-wrap: wrap !important;
         gap: 0.6rem !important;
@@ -360,8 +330,6 @@ hr {
         width: 100% !important;
         flex: 1 1 100% !important;
     }
-
-    /* Brand */
 
     .brand {
         font-size: 26px;
@@ -375,8 +343,6 @@ hr {
         margin-bottom: 18px;
     }
 
-    /* Headings */
-
     h2 {
         font-size: 1.2rem !important;
     }
@@ -384,8 +350,6 @@ hr {
     h3 {
         font-size: 1rem !important;
     }
-
-    /* Inputs */
 
     .stTextArea textarea {
         font-size: 14px !important;
@@ -396,8 +360,6 @@ hr {
         padding: 6px;
     }
 
-    /* Metrics */
-
     [data-testid="stMetric"] {
         padding: 13px;
     }
@@ -406,15 +368,11 @@ hr {
         font-size: 22px !important;
     }
 
-    /* Buttons */
-
     .stButton button {
         width: 100%;
         min-height: 46px;
         font-size: 13px;
     }
-
-    /* Analysis cards */
 
     .dashboard-card {
         padding: 13px;
@@ -433,20 +391,15 @@ hr {
         overflow-wrap: anywhere;
     }
 
-    /* Progress indicator */
-
     [data-testid="stProgressBar"] {
         height: 12px;
     }
-
-    /* Footer */
 
     .footer {
         font-size: 10px;
         line-height: 1.8;
         padding: 15px 5px;
     }
-
 }
 
 /* Small phones */
@@ -470,7 +423,6 @@ hr {
     [data-testid="stMetricValue"] {
         font-size: 19px !important;
     }
-
 }
 
 </style>
@@ -491,7 +443,7 @@ def extract_file_text(uploaded_file):
 
     if file_name.endswith(".txt"):
 
-        return file_bytes.decode("utf-8", errors="replace")
+        return file_bytes.decode("utf-8-sig", errors="replace")
 
     elif file_name.endswith(".csv"):
 
@@ -504,10 +456,18 @@ def extract_file_text(uploaded_file):
 
         reader = PdfReader(io.BytesIO(file_bytes))
 
-        return "\n".join(
+        extracted_text = "\n".join(
             page.extract_text() or ""
             for page in reader.pages
         )
+
+        if not extracted_text.strip():
+            raise ValueError(
+                "No readable text found in this PDF. "
+                "Scanned PDFs may require OCR."
+            )
+
+        return extracted_text
 
     elif file_name.endswith(".docx"):
 
@@ -515,10 +475,17 @@ def extract_file_text(uploaded_file):
 
         document = Document(io.BytesIO(file_bytes))
 
-        return "\n".join(
+        extracted_text = "\n".join(
             paragraph.text
             for paragraph in document.paragraphs
         )
+
+        if not extracted_text.strip():
+            raise ValueError(
+                "No readable text found in this DOCX file."
+            )
+
+        return extracted_text
 
     else:
 
@@ -529,7 +496,7 @@ def extract_file_text(uploaded_file):
 # ANALYSIS FUNCTION
 # ==================================================
 
-def analyze_content(content, source_name):
+def analyze_content(content, source_name, use_gemini):
 
     if not content.strip():
         st.warning("No readable text was found.")
@@ -541,15 +508,16 @@ def analyze_content(content, source_name):
 
     try:
 
-        with st.spinner("Scanning suspicious indicators..."):
+        with st.spinner("Scanning content and preparing analysis..."):
 
-            result = scan_message(content)
+            result = scan_message(
+                content,
+                use_gemini=use_gemini
+            )
 
         st.session_state["scan_result"] = result
         st.session_state["last_message"] = content
         st.session_state["source_name"] = source_name
-
-        # Trigger automatic scrolling after analysis
 
         st.session_state["scroll_to_results"] = True
 
@@ -572,6 +540,7 @@ def clear_analysis():
 
     st.session_state["message_input"] = ""
     st.session_state["uploaded_file"] = None
+    st.session_state["gemini_opt_in"] = False
 
 
 # ==================================================
@@ -677,6 +646,28 @@ if uploaded_file:
 
 
 # ==================================================
+# GEMINI CONSENT
+# ==================================================
+
+use_gemini = st.checkbox(
+    "Enable Gemini AI contextual analysis",
+    value=False,
+    key="gemini_opt_in",
+    help=(
+        "When enabled, the message text or extracted file text "
+        "will be sent to Google's Gemini API for additional analysis."
+    )
+)
+
+st.caption(
+    "Privacy notice: Gemini analysis sends the submitted message "
+    "or extracted file text to Google's API. Do not submit passwords, "
+    "OTPs, PINs or other sensitive personal information. "
+    "If this option is unchecked, only the local hybrid detector runs."
+)
+
+
+# ==================================================
 # ACTION BUTTONS
 # ==================================================
 
@@ -713,7 +704,8 @@ if scan_clicked:
 
             analyze_content(
                 extracted_text,
-                uploaded_file.name
+                uploaded_file.name,
+                use_gemini
             )
 
         except Exception as error:
@@ -724,7 +716,8 @@ if scan_clicked:
 
         analyze_content(
             message,
-            "Typed message"
+            "Typed message",
+            use_gemini
         )
 
     else:
@@ -738,14 +731,10 @@ if scan_clicked:
 
 if "scan_result" in st.session_state:
 
-    # Result anchor for automatic scrolling
-
     st.markdown(
         '<div id="analysis-results"></div>',
         unsafe_allow_html=True
     )
-
-    # Scroll to results after a new analysis
 
     if st.session_state.pop("scroll_to_results", False):
 
@@ -779,8 +768,6 @@ if "scan_result" in st.session_state:
 
     score = risk["score"]
     level = risk["level"]
-
-    # Safely prepare score for the progress indicator
 
     score_value = max(0, min(100, float(score)))
 
@@ -836,7 +823,7 @@ if "scan_result" in st.session_state:
             "This does not guarantee that the message is safe."
         )
 
-    # Risk score indicator (replaces graph)
+    # Risk score indicator
 
     st.markdown("### 🛡️ Risk assessment")
 
@@ -895,6 +882,33 @@ if "scan_result" in st.session_state:
             </div>
             """,
             unsafe_allow_html=True
+        )
+
+    # Gemini analysis
+
+    st.markdown("### 🤖 Gemini AI contextual analysis")
+
+    ai_status = result.get("ai_status", "Not requested")
+    ai_analysis = result.get("ai_analysis", "")
+
+    if ai_status == "Available":
+
+        st.success("Gemini analysis completed")
+
+        # st.write safely displays the returned text.
+        st.write(ai_analysis)
+
+    elif ai_status == "Unavailable":
+
+        st.warning("Gemini analysis is currently unavailable.")
+
+        st.caption(ai_analysis)
+
+    else:
+
+        st.info(
+            "Gemini analysis was not enabled. "
+            "The report uses the hybrid detection engine."
         )
 
     # Original content preview
