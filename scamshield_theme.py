@@ -47,11 +47,11 @@ section[data-testid="stSidebar"] {
   background: rgba(8,14,32,.72); backdrop-filter: blur(16px); border-right: 1px solid var(--line);
 }
 /* fixed width while open; collapsing and the mobile drawer keep working */
-section[data-testid="stSidebar"][aria-expanded="true"] { width: 320px !important; min-width: 320px !important; max-width: 320px !important; }
+section[data-testid="stSidebar"][aria-expanded="true"] { width: clamp(270px, 24vw, 340px) !important; min-width: clamp(270px, 24vw, 340px) !important; max-width: clamp(270px, 24vw, 340px) !important; }
 [data-testid="stSidebarHeader"] { height: 2.6rem !important; min-height: 0 !important; padding: .6rem 1rem 0 !important; }
 [data-testid="stSidebarUserContent"] { padding: .4rem 1.1rem 3rem !important; }
 /* scrolling: slim cyan scrollbar, extra bottom room so the last item is never cut off */
-[data-testid="stSidebarContent"] { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(34,211,238,.4) transparent; }
+[data-testid="stSidebarContent"] { max-height: 100vh; max-height: 100dvh; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(34,211,238,.4) transparent; }
 [data-testid="stSidebarContent"]::-webkit-scrollbar { width: 6px; }
 [data-testid="stSidebarContent"]::-webkit-scrollbar-thumb { background: rgba(34,211,238,.4); border-radius: 6px; }
 section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .6rem; }
@@ -64,13 +64,18 @@ section[data-testid="stSidebar"] .chips { gap: 7px; padding-bottom: .3rem; }
 section[data-testid="stSidebar"] .chip { font-size: .8rem; padding: 5px 11px; }
 
 /* inputs */
-[data-baseweb="textarea"] { background: rgba(255,255,255,.04) !important; border: 1px solid var(--line) !important; border-radius: 14px !important; }
-[data-baseweb="textarea"]:focus-within { border-color: var(--cyan) !important; box-shadow: 0 0 0 3px rgba(34,211,238,.18) !important; }
+/* message field */
+[data-baseweb="textarea"], [data-baseweb="textarea"] [data-baseweb="base-input"], .stTextArea textarea { background: #0F1B2D !important; }
+[data-baseweb="textarea"] {
+  border: 1px solid rgba(31,182,217,.4) !important; border-radius: 14px !important;
+  transition: border-color .15s, box-shadow .15s;
+}
+[data-baseweb="textarea"]:focus-within { border-color: #22D3EE !important; box-shadow: 0 0 0 3px rgba(34,211,238,.18) !important; }
 .stTextArea textarea {
-  background: transparent !important; color: #f1f5f9 !important; border-radius: 14px !important;
+  color: #E6EDF5 !important; caret-color: #22D3EE; border-radius: 14px !important;
   font-family: 'Figtree', sans-serif !important; font-size: 15px !important; line-height: 1.7 !important;
 }
-.stTextArea textarea::placeholder { color: #718096 !important; }
+.stTextArea textarea::placeholder { color: #8FA3BA !important; opacity: 1 !important; }
 [data-testid="stFileUploaderDropzone"], [data-testid="stFileUploader"] section {
   background: rgba(34,211,238,.05) !important; border: 1.5px dashed rgba(34,211,238,.45) !important; border-radius: 16px !important;
 }
@@ -111,6 +116,12 @@ section[data-testid="stSidebar"] .chip { font-size: .8rem; padding: 5px 11px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 6px 13px; border-radius: 999px; font-size: .86rem; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
 
+.legend { display: flex; flex-direction: column; gap: 10px; padding-bottom: .3rem; }
+.legend div { display: flex; align-items: baseline; gap: 10px; font-size: .88rem; line-height: 1.4; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.legend span { color: #cbd5e1; }
+.legend b { color: #f1f5f9; }
+
 .result { display: flex; gap: 28px; align-items: center; padding: 24px 28px; margin: 1rem 0; border-left: 4px solid var(--c); }
 .gauge {
   width: 132px; height: 132px; flex: none; border-radius: 50%; display: grid; place-items: center;
@@ -140,6 +151,14 @@ section[data-testid="stSidebar"] .chip { font-size: .8rem; padding: 5px 11px; }
   .hero, .result { flex-direction: column; text-align: center; }
   .brand { font-size: 1.8rem; }
   h2 { font-size: 1.2rem !important; }
+}
+@media (max-width: 640px) { .stTextArea textarea { font-size: 16px !important; } }
+@media (max-width: 380px) {
+  .block-container { padding: 1rem .7rem 1.2rem; }
+  .hero { padding: 18px; gap: 14px; }
+  .brand { font-size: 1.5rem; }
+  .gauge { width: 112px; height: 112px; }
+  .gauge div { width: 86px; height: 86px; }
 }
 </style>
 """
@@ -192,3 +211,16 @@ def footer():
         'Built for the PakAngels Gen Agentic AI Hackathon</div>',
         unsafe_allow_html=True,
     )
+
+
+def risk_legend():
+    rows = (
+        ("High", "serious warning signs", "var(--bad)"),
+        ("Medium", "verify before acting", "var(--warn)"),
+        ("Low", "no major indicators found", "var(--ok)"),
+    )
+    html_rows = "".join(
+        f'<div style="--c:{c}"><i></i><span><b>{n}</b> {html.escape(t)}</span></div>'
+        for n, t, c in rows
+    )
+    st.markdown(f'<div class="legend">{html_rows}</div>', unsafe_allow_html=True)

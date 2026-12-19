@@ -5,7 +5,9 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from agents.orchestrator import scan_message
-from scamshield_theme import apply_theme, capability_pills, footer, hero, item, risk_card
+from scamshield_theme import (
+    apply_theme, capability_pills, footer, hero, item, risk_card, risk_legend
+)
 
 
 # ==================================================
@@ -16,7 +18,7 @@ st.set_page_config(
     page_title="ScamShield AI",
     page_icon="🛡️",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="auto"
 )
 
 apply_theme()
@@ -170,9 +172,7 @@ with st.sidebar:
     st.divider()
 
     st.markdown("### 📊 Risk classification")
-    st.markdown("🔴 **High**: serious warning signs")
-    st.markdown("🟡 **Medium**: verify before acting")
-    st.markdown("🟢 **Low**: no major indicators found")
+    risk_legend()
 
     st.divider()
 
