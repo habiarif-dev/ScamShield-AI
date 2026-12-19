@@ -1,0 +1,176 @@
+"""ScamShield AI - Streamlit theme. Keep this file next to app.py."""
+import html
+
+import streamlit as st
+
+_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap');
+@property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+:root {
+  --bg: #060a16; --card: rgba(255,255,255,.05); --line: rgba(255,255,255,.10);
+  --cyan: #22d3ee; --indigo: #6366f1;
+  --ok: #34d399; --warn: #fbbf24; --bad: #f87171;
+  --text: #e6edf7; --muted: #8fa3bf;
+}
+
+/* background: colour glows plus a faint grid that fades toward the edges */
+.stApp {
+  color: var(--text); font-family: 'Figtree', sans-serif;
+  background:
+    radial-gradient(60% 45% at 88% 0%, rgba(34,211,238,.20), transparent 60%),
+    radial-gradient(55% 45% at 0% 100%, rgba(99,102,241,.26), transparent 60%),
+    var(--bg);
+}
+.stApp::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+}
+[data-testid="stAppViewContainer"] { position: relative; z-index: 1; }
+[data-testid="stHeader"] { background: transparent; }
+footer { visibility: hidden; }
+.block-container { max-width: 1050px; padding: 1.8rem 2rem 2rem; }
+
+h1, h2, h3 { color: #f1f5f9 !important; font-family: 'Sora', sans-serif !important; font-weight: 700 !important; letter-spacing: -.01em; }
+h2 { font-size: 1.45rem !important; }
+p, label, li { color: #cbd5e1; font-family: 'Figtree', sans-serif; line-height: 1.65; }
+.stCaption, [data-testid="stCaptionContainer"] { color: var(--muted); }
+hr { border-color: var(--line) !important; }
+
+section[data-testid="stSidebar"] {
+  background: rgba(8,14,32,.72); backdrop-filter: blur(16px); border-right: 1px solid var(--line);
+}
+section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3 { font-size: 17px !important; }
+
+/* inputs */
+[data-baseweb="textarea"] { background: rgba(255,255,255,.04) !important; border: 1px solid var(--line) !important; border-radius: 14px !important; }
+[data-baseweb="textarea"]:focus-within { border-color: var(--cyan) !important; box-shadow: 0 0 0 3px rgba(34,211,238,.18) !important; }
+.stTextArea textarea {
+  background: transparent !important; color: #f1f5f9 !important; border-radius: 14px !important;
+  font-family: 'Figtree', sans-serif !important; font-size: 15px !important; line-height: 1.7 !important;
+}
+.stTextArea textarea::placeholder { color: #718096 !important; }
+[data-testid="stFileUploaderDropzone"], [data-testid="stFileUploader"] section {
+  background: rgba(34,211,238,.05) !important; border: 1.5px dashed rgba(34,211,238,.45) !important; border-radius: 16px !important;
+}
+[data-testid="stAlert"] { border-radius: 14px; backdrop-filter: blur(10px); }
+[data-testid="stExpander"] { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+
+/* buttons: Analyze = gradient, Clear = quiet outline */
+.stButton > button {
+  background: linear-gradient(135deg, var(--cyan), var(--indigo)); border: 0; border-radius: 12px;
+  min-height: 46px; font-weight: 700; transition: transform .15s, box-shadow .15s;
+}
+.stButton > button p { color: #04101c; font-weight: 700; }
+.stButton > button:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(34,211,238,.35); }
+.stButton > button[kind="secondary"], .stButton > [data-testid="stBaseButton-secondary"] {
+  background: transparent; border: 1px solid var(--line);
+}
+.stButton > button[kind="secondary"] p, .stButton > [data-testid="stBaseButton-secondary"] p { color: var(--text); }
+
+/* components */
+.glass {
+  background: var(--card); backdrop-filter: blur(14px); border: 1px solid var(--line);
+  border-radius: 22px; box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+.hero { display: flex; align-items: center; gap: 22px; padding: 24px 28px; margin-bottom: 1.4rem; }
+.shield { position: relative; width: 84px; height: 84px; flex: none; display: grid; place-items: center; font-size: 38px; }
+.shield span { filter: drop-shadow(0 0 14px rgba(34,211,238,.85)); }
+.shield::before, .shield::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1.5px solid rgba(34,211,238,.55); animation: ping 2.8s ease-out infinite;
+}
+.shield::after { animation-delay: 1.4s; }
+@keyframes ping { from { transform: scale(.7); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
+.brand { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 2.3rem; line-height: 1.1; letter-spacing: -.02em; color: #f1f5f9; }
+.brand b { color: var(--cyan); }
+.brand i { font-family: 'Instrument Serif', serif; font-weight: 400; margin-left: .15em; color: #dbeafe; }
+.tag { color: var(--muted); margin: .35rem 0 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 6px 13px; border-radius: 999px; font-size: .86rem; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+
+.result { display: flex; gap: 28px; align-items: center; padding: 24px 28px; margin: 1rem 0; border-left: 4px solid var(--c); }
+.gauge {
+  width: 132px; height: 132px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), rgba(255,255,255,.08) 0); animation: fill 1.2s ease-out;
+}
+.gauge div { width: 102px; height: 102px; border-radius: 50%; background: #0a1224; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.gauge .n { font: 700 1.9rem/1 'Sora', sans-serif; }
+.gauge .of { font-size: .68rem; color: var(--muted); margin-top: 3px; }
+@keyframes fill { from { --p: 0; } }
+.result h3 { margin: 0; padding: 0; color: var(--c) !important; }
+
+.item {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--c);
+  border-radius: 12px; padding: 12px 16px; margin-bottom: 9px; font-size: .93rem; overflow-wrap: anywhere;
+}
+.footer { text-align: center; color: #64748b; font-size: .8rem; line-height: 1.9; padding: 14px 0; }
+.footer em { font-family: 'Instrument Serif', serif; font-size: 1.15rem; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (max-width: 768px) { .block-container { padding: 1.2rem 1rem 1.5rem; } }
+@media (max-width: 640px) {
+  div[data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: .6rem !important; }
+  div[data-testid="column"], div[data-testid="stColumn"] { min-width: 100% !important; flex: 1 1 100% !important; }
+  .hero, .result { flex-direction: column; text-align: center; }
+  .brand { font-size: 1.8rem; }
+  h2 { font-size: 1.2rem !important; }
+}
+</style>
+"""
+
+
+def apply_theme():
+    """Inject the global theme. Call once, right after st.set_page_config."""
+    st.markdown(_CSS, unsafe_allow_html=True)
+
+
+def hero(tagline="Check any message, link or file before you reply, pay or click."):
+    st.markdown(
+        '<div class="glass hero"><div class="shield"><span>🛡️</span></div><div>'
+        '<div class="brand">SCAM<b>SHIELD</b><i>AI</i></div>'
+        f'<p class="tag">{html.escape(tagline)}</p></div></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def capability_pills(items):
+    pills = "".join(f'<span class="chip">{html.escape(i)}</span>' for i in items)
+    st.markdown(f'<div class="chips">{pills}</div>', unsafe_allow_html=True)
+
+
+def risk_card(score, level, message):
+    """score: 0-100 screening score. level: 'High', 'Medium' or 'Low'."""
+    score = max(0, min(100, round(float(score))))
+    colour = {"High": "var(--bad)", "Medium": "var(--warn)"}.get(level, "var(--ok)")
+    st.markdown(
+        f'<div class="glass result" style="--c:{colour}">'
+        f'<div class="gauge" style="--p:{score}"><div><span class="n">{score}</span>'
+        '<span class="of">out of 100</span></div></div>'
+        f'<div><h3>{html.escape(str(level))} risk</h3>'
+        f'<p class="tag">{html.escape(message)}</p></div></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def item(text, icon="⚠️", kind="warn"):
+    colour = "var(--warn)" if kind == "warn" else "var(--ok)"
+    st.markdown(
+        f'<div class="item" style="--c:{colour}">{icon}&nbsp; {html.escape(str(text))}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def footer():
+    st.markdown(
+        '<div class="footer"><em>Think before you trust</em><br>'
+        'Built for the PakAngels Gen Agentic AI Hackathon</div>',
+        unsafe_allow_html=True,
+    )

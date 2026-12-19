@@ -1,14 +1,15 @@
-
-import streamlit as st
-import streamlit.components.v1 as components
-import pandas as pd
 import io
 
+import pandas as pd
+import streamlit as st
+import streamlit.components.v1 as components
+
 from agents.orchestrator import scan_message
+from scamshield_theme import apply_theme, capability_pills, footer, hero, item, risk_card
 
 
 # ==================================================
-# PAGE CONFIGURATION
+# PAGE CONFIGURATION AND THEME
 # ==================================================
 
 st.set_page_config(
@@ -18,415 +19,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-
-# ==================================================
-# DESIGN SYSTEM
-# ==================================================
-
-st.markdown("""
-<style>
-
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap');
-
-:root {
-    --bg: #0b1220;
-    --panel: #142238;
-    --panel-light: #192b43;
-    --border: #293c55;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-}
-
-.stApp {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Manrope', sans-serif;
-}
-
-.block-container {
-    max-width: 1250px;
-    padding: 1.8rem 2rem 2rem;
-}
-
-h1, h2, h3 {
-    color: #f1f5f9 !important;
-    font-family: 'Manrope', sans-serif !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.7px;
-}
-
-h2 {
-    font-size: 1.45rem !important;
-}
-
-p, label, li {
-    color: #cbd5e1;
-    font-family: 'Manrope', sans-serif;
-    line-height: 1.65;
-}
-
-.stCaption {
-    color: var(--muted);
-}
-
-section[data-testid="stSidebar"] {
-    background: #101b2d;
-    border-right: 1px solid var(--border);
-}
-
-section[data-testid="stSidebar"] h2,
-section[data-testid="stSidebar"] h3 {
-    font-size: 17px !important;
-}
-
-.brand {
-    font-family: 'Manrope', sans-serif;
-    font-size: clamp(28px, 4vw, 36px);
-    font-weight: 800;
-    letter-spacing: -1.6px;
-    color: #f1f5f9;
-}
-
-.brand span {
-    color: var(--accent);
-}
-
-.brand em {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 600;
-    font-style: italic;
-    color: #dbeafe;
-    letter-spacing: -1px;
-}
-
-.subtitle {
-    color: var(--muted);
-    font-family: 'Manrope', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    margin-top: 7px;
-    margin-bottom: 25px;
-}
-
-.dashboard-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 19px;
-    min-height: 110px;
-}
-
-.card-label {
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-weight: 700;
-}
-
-.card-value {
-    font-size: 23px;
-    font-weight: 800;
-    color: #f1f5f9;
-    margin-top: 9px;
-}
-
-.card-icon {
-    font-size: 21px;
-    margin-bottom: 9px;
-}
-
-.analysis-item,
-.advice-item {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 13px 15px;
-    margin-bottom: 9px;
-    color: var(--text);
-    font-size: 13px;
-    font-family: 'Manrope', sans-serif;
-}
-
-.stTextArea textarea {
-    background: #111d30 !important;
-    color: #f1f5f9 !important;
-    border: 1px solid #34445b !important;
-    border-radius: 11px !important;
-    font-family: 'Manrope', sans-serif !important;
-    font-size: 14px !important;
-    line-height: 1.7 !important;
-    padding: 14px !important;
-}
-
-.stTextArea textarea:focus {
-    border-color: var(--accent) !important;
-    box-shadow: 0 0 0 1px var(--accent) !important;
-}
-
-.stTextArea textarea::placeholder {
-    color: #718096 !important;
-}
-
-[data-testid="stFileUploader"] {
-    background: #111d30;
-    border: 1px dashed #40546d;
-    border-radius: 10px;
-    padding: 8px;
-}
-
-[data-testid="stFileUploader"] section {
-    padding: 8px;
-}
-
-.stButton button {
-    background: #1685b5;
-    color: white;
-    border: 1px solid #1685b5;
-    border-radius: 9px;
-    min-height: 44px;
-    font-family: 'Manrope', sans-serif;
-    font-size: 13px;
-    font-weight: 800;
-    transition: all 0.2s ease;
-}
-
-.stButton button:hover {
-    background: #11749f;
-    color: white;
-    border-color: #11749f;
-}
-
-[data-testid="stMetric"] {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 16px;
-    border-radius: 11px;
-}
-
-[data-testid="stMetricLabel"] {
-    color: var(--muted) !important;
-    font-family: 'Manrope', sans-serif !important;
-}
-
-[data-testid="stMetricValue"] {
-    color: #f1f5f9 !important;
-    font-family: 'Manrope', sans-serif !important;
-}
-
-[data-testid="stProgressBar"] {
-    background: #263c55;
-    border-radius: 20px;
-    height: 13px;
-}
-
-[data-testid="stProgressBar"] > div > div {
-    background: var(--accent);
-    border-radius: 20px;
-}
-
-[data-testid="stExpander"] {
-    background: #111d30;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-}
-
-hr {
-    border-color: #26364b !important;
-}
-
-.footer {
-    text-align: center;
-    color: #64748b;
-    font-family: 'Manrope', sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.7px;
-    padding-top: 18px;
-}
-
-.footer em {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 15px;
-    color: #94a3b8;
-}
-
-/* Tablet responsiveness */
-
-@media screen and (max-width: 768px) {
-
-    .block-container {
-        padding: 1.2rem 1rem 1.5rem;
-    }
-
-    .brand {
-        font-size: 29px;
-        letter-spacing: -1px;
-    }
-
-    .subtitle {
-        font-size: 10px;
-        letter-spacing: 0.9px;
-    }
-
-    h2 {
-        font-size: 1.3rem !important;
-    }
-
-    .dashboard-card {
-        padding: 13px;
-        min-height: 95px;
-    }
-
-    .card-value {
-        font-size: 18px;
-    }
-
-    .card-label {
-        font-size: 10px;
-    }
-
-    .stTextArea textarea {
-        font-size: 14px !important;
-    }
-
-    [data-testid="stMetric"] {
-        padding: 12px;
-    }
-
-    [data-testid="stMetricValue"] {
-        font-size: 21px !important;
-    }
-
-    .stButton button {
-        min-height: 44px;
-        font-size: 13px;
-    }
-
-    .analysis-item,
-    .advice-item {
-        font-size: 13px;
-        padding: 12px;
-    }
-}
-
-/* Mobile responsiveness */
-
-@media screen and (max-width: 640px) {
-
-    .block-container {
-        padding: 1rem 0.8rem 1.5rem;
-        max-width: 100%;
-    }
-
-    div[data-testid="stHorizontalBlock"] {
-        flex-wrap: wrap !important;
-        gap: 0.6rem !important;
-    }
-
-    div[data-testid="column"] {
-        min-width: 100% !important;
-        width: 100% !important;
-        flex: 1 1 100% !important;
-    }
-
-    .brand {
-        font-size: 26px;
-        letter-spacing: -0.9px;
-    }
-
-    .subtitle {
-        font-size: 9px;
-        letter-spacing: 0.7px;
-        line-height: 1.7;
-        margin-bottom: 18px;
-    }
-
-    h2 {
-        font-size: 1.2rem !important;
-    }
-
-    h3 {
-        font-size: 1rem !important;
-    }
-
-    .stTextArea textarea {
-        font-size: 14px !important;
-        min-height: 130px;
-    }
-
-    [data-testid="stFileUploader"] {
-        padding: 6px;
-    }
-
-    [data-testid="stMetric"] {
-        padding: 13px;
-    }
-
-    [data-testid="stMetricValue"] {
-        font-size: 22px !important;
-    }
-
-    .stButton button {
-        width: 100%;
-        min-height: 46px;
-        font-size: 13px;
-    }
-
-    .dashboard-card {
-        padding: 13px;
-        min-height: auto;
-    }
-
-    .card-value {
-        font-size: 17px;
-    }
-
-    .analysis-item,
-    .advice-item {
-        padding: 12px;
-        font-size: 12px;
-        line-height: 1.7;
-        overflow-wrap: anywhere;
-    }
-
-    [data-testid="stProgressBar"] {
-        height: 12px;
-    }
-
-    .footer {
-        font-size: 10px;
-        line-height: 1.8;
-        padding: 15px 5px;
-    }
-}
-
-/* Small phones */
-
-@media screen and (max-width: 380px) {
-
-    .block-container {
-        padding-left: 0.65rem;
-        padding-right: 0.65rem;
-    }
-
-    .brand {
-        font-size: 23px;
-    }
-
-    .subtitle {
-        font-size: 8px;
-        letter-spacing: 0.5px;
-    }
-
-    [data-testid="stMetricValue"] {
-        font-size: 19px !important;
-    }
-}
-
-</style>
-""", unsafe_allow_html=True)
+apply_theme()
 
 
 # ==================================================
@@ -547,20 +140,7 @@ def clear_analysis():
 # HEADER
 # ==================================================
 
-st.markdown(
-    """
-    <div class="brand">
-        🛡️ SCAM<span>SHIELD</span> <em>AI</em>
-    </div>
-
-    <div class="subtitle">
-        INTELLIGENT MESSAGE SCREENING
-        &nbsp; · &nbsp;
-        DIGITAL SAFETY PLATFORM
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+hero()
 
 
 # ==================================================
@@ -570,13 +150,13 @@ st.markdown(
 with st.sidebar:
 
     st.markdown("## 🛡️ ScamShield AI")
-    st.caption("DIGITAL SAFETY ASSISTANT")
+    st.caption("Digital safety assistant")
 
     st.divider()
 
     st.markdown("### 🔍 Detection capabilities")
 
-    detection_items = [
+    capability_pills([
         "💼 Fake job offers",
         "🎓 Scholarship scams",
         "🔐 OTP phishing",
@@ -585,17 +165,14 @@ with st.sidebar:
         "🛒 Suspicious online stores",
         "🔗 Suspicious links",
         "📱 Remote access scams"
-    ]
-
-    for item in detection_items:
-        st.markdown(f"- {item}")
+    ])
 
     st.divider()
 
     st.markdown("### 📊 Risk classification")
-    st.markdown("**High** — Serious warning signs")
-    st.markdown("**Medium** — Verify before acting")
-    st.markdown("**Low** — No major indicators found")
+    st.markdown("🔴 **High**: serious warning signs")
+    st.markdown("🟡 **Medium**: verify before acting")
+    st.markdown("🟢 **Low**: no major indicators found")
 
     st.divider()
 
@@ -605,8 +182,6 @@ with st.sidebar:
 # ==================================================
 # MESSAGE INPUT
 # ==================================================
-
-st.divider()
 
 st.markdown("## ✉️ Analyze a message")
 
@@ -729,6 +304,21 @@ if scan_clicked:
 # ANALYSIS RESULTS
 # ==================================================
 
+RISK_MESSAGES = {
+    "High": (
+        "Serious warning signs detected. "
+        "Avoid following suspicious instructions."
+    ),
+    "Medium": (
+        "Potential warning signs detected. "
+        "Verify the sender before taking action."
+    ),
+    "Low": (
+        "No major warning signs detected. "
+        "This does not guarantee that the message is safe."
+    ),
+}
+
 if "scan_result" in st.session_state:
 
     st.markdown(
@@ -784,62 +374,16 @@ if "scan_result" in st.session_state:
 
     # Risk summary
 
-    col1, col2 = st.columns(2)
-
-    with col1:
-
-        st.metric(
-            "🚦 Risk classification",
-            level
-        )
-
-    with col2:
-
-        st.metric(
-            "📊 Risk score",
-            f"{score} / 100"
-        )
-
-    # Risk status
-
-    if level == "High":
-
-        st.error(
-            "High risk: Serious warning signs detected. "
-            "Avoid following suspicious instructions."
-        )
-
-    elif level == "Medium":
-
-        st.warning(
-            "Medium risk: Potential warning signs detected. "
-            "Verify the sender before taking action."
-        )
-
-    else:
-
-        st.info(
-            "Low risk: No major warning signs detected. "
-            "This does not guarantee that the message is safe."
-        )
-
-    # Risk score indicator
-
-    st.markdown("### 🛡️ Risk assessment")
-
-    st.markdown(
-        f"**Overall risk indicator:** {score_value:.0f} / 100"
-    )
-
-    st.progress(int(score_value))
-
-    st.caption(
-        "0 = No detected risk indicators · 100 = Maximum risk score"
+    risk_card(
+        score_value,
+        level,
+        RISK_MESSAGES.get(level, RISK_MESSAGES["Low"])
     )
 
     st.caption(
-        "This is a rule-based screening indicator, "
-        "not a calibrated probability of fraud."
+        "The score is a rule-based screening indicator, not a calibrated "
+        "probability of fraud. 0 means no detected risk indicators and "
+        "100 is the maximum score."
     )
 
     # Warning signs
@@ -852,16 +396,7 @@ if "scan_result" in st.session_state:
 
         for index, flag in enumerate(flags, start=1):
 
-            st.markdown(
-                f"""
-                <div class="analysis-item">
-                    <strong>
-                        ⚠️ &nbsp; {index}. {flag["category"]}
-                    </strong>
-                </div>
-                """,
-                unsafe_allow_html=True
-            )
+            item(f'{index}. {flag["category"]}')
 
     else:
 
@@ -873,16 +408,9 @@ if "scan_result" in st.session_state:
 
     st.markdown("### 🛡️ Recommended safety actions")
 
-    for item in advice:
+    for advice_item in advice:
 
-        st.markdown(
-            f"""
-            <div class="advice-item">
-                ✓ &nbsp; {item}
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+        item(advice_item, icon="✓", kind="ok")
 
     # Gemini analysis
 
@@ -938,15 +466,4 @@ if "scan_result" in st.session_state:
 
 st.divider()
 
-st.markdown(
-    """
-    <div class="footer">
-        🛡️ SCAMSHIELD AI
-        <br><br>
-        <em>Think Before You Trust</em>
-        <br><br>
-        Built for PakAngels Gen Agentic AI Hackathon
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+footer()
